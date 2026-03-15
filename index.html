@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WrestSofSport | Built For The Fight</title>
+    <meta name="description"
+        content="WrestSofSport — Premium Martial Arts Apparel. MMA, BJJ, Boxing & Wrestling gear built for fighters.">
+    <meta property="og:title" content="WrestSofSport">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://wrestsofsport.com">
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #f5f5f5;
+        }
+    </style>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body data-page="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header is-transparent">
+        <div class="container navbar">
+            <a class="brand-logo" href="index.html" aria-label="WrestSofSport home">
+                <img src="assets/logo/logo.svg" alt="WrestSofSport logo">
+            </a>
+
+            <nav aria-label="Main navigation" class="nav-links">
+                <a class="nav-link" data-nav-link href="index.html">Home</a>
+                <a class="nav-link" data-nav-link href="shop.html">Shop</a>
+                <a class="nav-link" data-nav-link href="about.html">About</a>
+                <a class="nav-link" data-nav-link href="contact.html">Contact</a>
+                <a class="nav-link" data-nav-link href="analytics.html">Analytics</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="icon-btn cart-wrap" href="cart.html" aria-label="Open cart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <circle cx="9" cy="20" r="1" />
+                        <circle cx="18" cy="20" r="1" />
+                        <path d="M1 1h4l2.4 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L22 6H6" />
+                    </svg>
+                    <span class="cart-count" data-cart-count>0</span>
+                </a>
+                <button id="menuOpenBtn" class="icon-btn menu-toggle" aria-label="Open menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <aside id="mobileMenu" class="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-panel">
+            <button id="menuCloseBtn" class="btn btn-outline" aria-label="Close menu">Close</button>
+            <nav class="mobile-links" aria-label="Mobile navigation">
+                <a data-nav-link href="index.html">Home</a>
+                <a data-nav-link href="shop.html">Shop</a>
+                <a data-nav-link href="about.html">About</a>
+                <a data-nav-link href="contact.html">Contact</a>
+                <a data-nav-link href="analytics.html">Analytics</a>
+                <a data-nav-link href="cart.html">Cart</a>
+            </nav>
+        </div>
+    </aside>
+
+    <main id="main">
+        <section class="hero hero-grain diagonal-lines clip-diagonal">
+            <div class="container hero-content">
+                <span class="eyebrow" data-hero-animate>WrestSofSport</span>
+                <h1 data-hero-animate>Built For The Fight</h1>
+                <p data-hero-animate>Premium Martial Arts Apparel</p>
+                <div class="hero-actions" data-hero-animate>
+                    <a class="btn btn-primary" data-pulse-btn href="shop.html" aria-label="Shop now">Shop Now</a>
+                    <a class="btn btn-outline" href="about.html" aria-label="Read our story">Our Story</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section reveal">
+            <div class="container">
+                <h2 class="section-title">Fight Categories</h2>
+                <p class="section-subtitle">Select your discipline and gear up.</p>
+                <div class="category-strip">
+                    <div id="categoryStrip" class="category-row"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section reveal">
+            <div class="container">
+                <span class="eyebrow">Featured Products</span>
+                <h2 class="section-title">Top Picks For Fighters</h2>
+                <div id="featuredProducts" class="feature-grid"></div>
+            </div>
+        </section>
+
+        <section class="promise-strip reveal">
+            <div class="container promise-grid">
+                <div class="promise-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                        <path d="M3 7h18M6 7l1 11h10l1-11M9 11v3M15 11v3" />
+                    </svg>
+                    <span>Free Shipping</span>
+                </div>
+                <div class="promise-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                        <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" />
+                    </svg>
+                    <span>Premium Quality</span>
+                </div>
+                <div class="promise-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                        <path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" />
+                    </svg>
+                    <span>Fighter Approved</span>
+                </div>
+                <div class="promise-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                        <path d="M4 4h16v10H4zM8 20h8M12 14v6" />
+                    </svg>
+                    <span>30-Day Returns</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section reveal">
+            <div class="container about-teaser">
+                <div>
+                    <span class="eyebrow">Brand Story</span>
+                    <h2 class="section-title">Forged In Sweat, Tested In Combat</h2>
+                    <p>WrestSofSport builds battle-ready apparel for athletes who train hard and fight harder. Every
+                        stitch, panel, and fabric blend is engineered for explosive movement, durability, and
+                        confidence.</p>
+                    <a href="about.html" class="btn btn-outline" aria-label="Read our story">Read Our Story</a>
+                </div>
+                <div class="teaser-art" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="section newsletter reveal">
+            <div class="container newsletter-row">
+                <div>
+                    <h2 class="section-title">Join The Fight Family</h2>
+                    <p class="section-subtitle">Get exclusive drops & fighter discounts</p>
+                </div>
+                <form class="newsletter-form" data-newsletter-form aria-label="Email signup">
+                    <input class="input" type="email" required placeholder="Enter your email"
+                        aria-label="Email address">
+                    <button class="btn btn-primary" type="submit" aria-label="Subscribe">Subscribe</button>
+                    <p class="form-message" data-form-message></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <img src="assets/logo/logo-white.svg" alt="WrestSofSport" style="max-width:200px;">
+                <p>BUILT FOR THE FIGHT</p>
+                <div class="social-row">
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="TikTok">TT</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Shipping Info</a></li>
+                    <li><a href="contact.html">Returns</a></li>
+                    <li><a href="contact.html">Track Order</a></li>
+                    <li><a href="contact.html">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <form data-newsletter-form>
+                    <input class="input" type="email" required placeholder="Your email" aria-label="Newsletter email">
+                    <button class="btn btn-primary btn-full" type="submit" aria-label="Join newsletter">Join</button>
+                    <p class="form-message" data-form-message></p>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 WrestSofSport. All rights reserved.</p>
+            <div class="payment-badges" aria-label="Payment methods">
+                <svg viewBox="0 0 56 30" role="img" aria-label="Visa">
+                    <rect x="1" y="1" width="54" height="28" rx="4" fill="#141414" stroke="#2a2a2a" /><text x="28"
+                        y="19" fill="#f5f5f5" text-anchor="middle" font-size="10">VISA</text>
+                </svg>
+                <svg viewBox="0 0 56 30" role="img" aria-label="Mastercard">
+                    <rect x="1" y="1" width="54" height="28" rx="4" fill="#141414" stroke="#2a2a2a" /><text x="28"
+                        y="19" fill="#f5f5f5" text-anchor="middle" font-size="8">MASTERCARD</text>
+                </svg>
+                <svg viewBox="0 0 56 30" role="img" aria-label="PayPal">
+                    <rect x="1" y="1" width="54" height="28" rx="4" fill="#141414" stroke="#2a2a2a" /><text x="28"
+                        y="19" fill="#f5f5f5" text-anchor="middle" font-size="9">PAYPAL</text>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/ui.js"></script>
+</body>
+
+</html>

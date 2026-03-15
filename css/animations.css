@@ -1,0 +1,119 @@
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes redPulse {
+    0% {
+        box-shadow: 0 0 0 rgba(204, 0, 0, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 22px rgba(204, 0, 0, 0.52);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(204, 0, 0, 0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -180% 0;
+    }
+
+    100% {
+        background-position: 180% 0;
+    }
+}
+
+@keyframes navReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cartBounce {
+    0% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.2);
+    }
+
+    55% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes successPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    70% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-hero {
+    animation: fadeSlideUp 700ms cubic-bezier(0.14, 0.84, 0.2, 1) both;
+}
+
+.animate-pulse {
+    animation: redPulse 1.9s ease-in-out infinite;
+}
+
+.nav-animate {
+    animation: navReveal 340ms ease both;
+}
+
+.cart-bounce {
+    animation: cartBounce 420ms ease;
+}
+
+.success-pop {
+    animation: successPop 450ms ease both;
+}
+
+.shimmer {
+    background-image: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, 0.14) 48%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+}

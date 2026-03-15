@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="WrestSofSport white logo">
+  <g transform="translate(4 8)">
+    <path d="M34 0 L60 10 L68 30 L58 52 L34 64 L10 52 L0 30 L8 10 Z" fill="none" stroke="#f5f5f5" stroke-width="4"/>
+    <path d="M12 22 L20 12 L27 24 L34 12 L41 24 L48 12 L56 22 L47 46 L38 38 L34 48 L30 38 L21 46 Z" fill="#f5f5f5"/>
+  </g>
+  <text x="82" y="54" fill="#f5f5f5" font-family="Bebas Neue, Barlow Condensed, sans-serif" font-size="44" letter-spacing="2">WRESTSOFSPORT</text>
+  <path d="M83 61 H309" stroke="#f5f5f5" stroke-width="3"/>
+</svg>
