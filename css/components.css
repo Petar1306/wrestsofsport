@@ -33,7 +33,7 @@
 }
 
 .brand-logo img {
-    height: 32px;
+    height: 44px;
 }
 
 .brand-logo-text {
@@ -260,11 +260,6 @@
     gap: 0.3rem;
     padding: 0.75rem;
     transition: transform var(--ease-out), box-shadow var(--ease-out), border-color var(--ease-out);
-}
-
-.category-card .icon {
-    color: var(--accent-red-bright);
-    font-size: 1.35rem;
 }
 
 .category-card:hover {
@@ -589,14 +584,6 @@
     background: rgba(204, 0, 0, 0.12);
 }
 
-.rating-row {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--gold-accent);
-    font-weight: 700;
-}
-
 .cart-page {
     display: grid;
     gap: 1rem;
@@ -727,12 +714,6 @@
 
 .contact-grid,
 .about-grid,
-.analytics-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr;
-}
-
 .stats-card {
     background: var(--secondary-bg);
     border: 1px solid var(--border);
@@ -798,9 +779,6 @@
 
     .contact-grid,
     .about-grid,
-    .analytics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @media (min-width: 1024px) {
@@ -834,4 +812,168 @@
     .hero h1 {
         font-size: 7.3rem;
     }
+}
+
+/* ---------- Product photos (replaces emoji placeholders) ---------- */
+.product-image {
+    background: #f1f1f1;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 420ms ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.04);
+}
+
+.product-image-large {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    aspect-ratio: auto;
+    min-height: 360px;
+}
+
+.product-image-large img {
+    max-height: 640px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-body {
+    flex: 1;
+    align-content: start;
+}
+
+.product-body .btn {
+    margin-top: auto;
+}
+
+.product-title a:hover {
+    color: var(--accent-red-bright);
+}
+
+.product-desc {
+    color: var(--text-secondary, #b5b5b5);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.product-includes {
+    font-size: 0.85rem;
+    color: var(--text-secondary, #b5b5b5);
+}
+
+.product-includes strong {
+    color: var(--gold-accent, #c9a84c);
+}
+
+.card-size {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.card-size .select {
+    padding: 0.4rem 0.6rem;
+}
+
+.badge {
+    z-index: 2;
+}
+
+.badge.pack {
+    background: var(--gold-accent, #c9a84c);
+    color: #0a0a0a;
+}
+
+.includes-list {
+    display: grid;
+    gap: 0.3rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+}
+
+/* ---------- Category cards with photos ---------- */
+.category-row {
+    grid-auto-columns: minmax(170px, 1fr);
+}
+
+.category-card {
+    padding: 0;
+    overflow: hidden;
+    place-items: stretch;
+    gap: 0;
+    text-align: center;
+}
+
+.category-thumb {
+    display: block;
+    background: #f1f1f1;
+    aspect-ratio: 4 / 3;
+}
+
+.category-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.category-name {
+    padding: 0.6rem 0.5rem 0.1rem;
+}
+
+.category-count {
+    padding: 0 0.5rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary, #b5b5b5);
+}
+
+/* ---------- Cart thumbnails ---------- */
+.cart-thumb {
+    display: block;
+    background: #f1f1f1;
+    border-radius: var(--radius-sm);
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.cart-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ---------- Misc ---------- */
+.brand-text {
+    text-transform: none;
+}
+
+.demo-notice {
+    border: 1px solid var(--gold-accent, #c9a84c);
+    background: rgba(201, 168, 76, 0.1);
+    color: var(--gold-accent, #c9a84c);
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.cart-thumb {
+    max-width: 140px;
 }

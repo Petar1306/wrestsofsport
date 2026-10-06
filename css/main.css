@@ -200,50 +200,6 @@ section {
     opacity: 0.45;
 }
 
-.product-image-placeholder {
-    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    min-height: 210px;
-    display: grid;
-    place-items: center;
-}
-
-.product-image-placeholder::before {
-    content: attr(data-icon);
-    font-size: 80px;
-    line-height: 1;
-    filter: grayscale(0.2);
-    opacity: 0.86;
-}
-
-.product-image-placeholder::after {
-    content: 'WS';
-    position: absolute;
-    top: 0.5rem;
-    right: -0.35rem;
-    transform: rotate(31deg);
-    color: rgba(204, 0, 0, 0.45);
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.1em;
-    font-size: 1.2rem;
-}
-
-.product-name-overlay {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 0.7rem 0.8rem;
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.06em;
-    font-size: 1rem;
-    color: var(--text-primary);
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), transparent);
-}
-
 .reveal {
     opacity: 0;
     transform: translateY(20px);

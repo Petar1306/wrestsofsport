@@ -1,8 +1,8 @@
 import { getCart, getCartTotal, clearCart, updateCartBadge } from './cart.js';
-import { trackCheckoutCompletion } from './analytics.js';
+import { formatPrice } from './products.js';
 
 function currency(value) {
-    return `GBP ${value.toFixed(2)}`;
+    return formatPrice(value);
 }
 
 function shippingFor(subtotal) {
@@ -155,8 +155,9 @@ function showSuccessScreen(orderNumber, total) {
     <div class="checkout-form success-screen success-pop">
       <div class="success-icon" aria-hidden="true">✓</div>
       <h2>Order Confirmed</h2>
-      <p>Your order <strong>${orderNumber}</strong> has been secured.</p>
-      <p>Total charged: <strong>${currency(total)}</strong></p>
+      <p>Your demo order <strong>${orderNumber}</strong> has been placed.</p>
+      <p>Order total: <strong>${currency(total)}</strong></p>
+      <p class="muted">This is a university project demo store. No payment was taken and no goods will be shipped.</p>
       <a class="btn btn-primary" href="index.html" aria-label="Return to home">Back To Home</a>
     </div>
   `;
@@ -182,7 +183,6 @@ function bindCheckoutSubmit() {
         const total = subtotal + shipping;
         const orderNumber = generateOrderNumber();
 
-        trackCheckoutCompletion(total);
         clearCart();
         updateCartBadge();
         showSuccessScreen(orderNumber, total);

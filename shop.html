@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop | WrestSofSport</title>
     <meta name="description"
-        content="WrestSofSport — Premium Martial Arts Apparel. MMA, BJJ, Boxing & Wrestling gear built for fighters.">
+        content="WrestSofSport — Premium Martial Arts Apparel. University project demo store. Wrestling, Boxing, Kickboxing, MMA & Karate apparel built for fighters.">
     <meta property="og:title" content="WrestSofSport">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://wrestsofsport.com">
@@ -31,7 +31,7 @@
                 <a class="nav-link" data-nav-link href="shop.html">Shop</a>
                 <a class="nav-link" data-nav-link href="about.html">About</a>
                 <a class="nav-link" data-nav-link href="contact.html">Contact</a>
-                <a class="nav-link" data-nav-link href="analytics.html">Analytics</a>
+                
             </nav>
             <div class="nav-actions">
                 <a class="icon-btn cart-wrap" href="cart.html" aria-label="Open cart"><svg width="18" height="18"
@@ -55,8 +55,7 @@
             <button id="menuCloseBtn" class="btn btn-outline" aria-label="Close menu">Close</button>
             <nav class="mobile-links" aria-label="Mobile navigation">
                 <a data-nav-link href="index.html">Home</a><a data-nav-link href="shop.html">Shop</a><a data-nav-link
-                    href="about.html">About</a><a data-nav-link href="contact.html">Contact</a><a data-nav-link
-                    href="analytics.html">Analytics</a><a data-nav-link href="cart.html">Cart</a>
+                    href="about.html">About</a><a data-nav-link href="contact.html">Contact</a><a data-nav-link href="cart.html">Cart</a>
             </nav>
         </div>
     </aside>
@@ -66,7 +65,7 @@
             <div>
                 <span class="eyebrow">All Products</span>
                 <h1 class="section-title">Fight Gear Catalog</h1>
-                <p class="section-subtitle">MMA, BJJ, boxing, and wrestling essentials.</p>
+                <p class="section-subtitle">Wrestling, boxing, kickboxing, MMA and karate apparel.</p>
             </div>
 
             <div class="filters-row panel" style="padding:0.8rem;">
@@ -75,7 +74,6 @@
                     <option value="featured">Featured</option>
                     <option value="price-asc">Price: Low to High</option>
                     <option value="price-desc">Price: High to Low</option>
-                    <option value="rating">Top Rated</option>
                 </select>
             </div>
 
@@ -105,8 +103,7 @@
 
     <script type="module" src="js/ui.js"></script>
     <script type="module">
-        import { products, categories } from './js/products.js';
-        import { trackProductView } from './js/analytics.js';
+        import { products, categories, productCardTemplate } from './js/products.js';
 
         const categoryFilters = document.getElementById('categoryFilters');
         const grid = document.getElementById('shopGrid');
@@ -126,41 +123,12 @@
             const copy = [...list];
             if (sortMode === 'price-asc') copy.sort((a, b) => a.price - b.price);
             if (sortMode === 'price-desc') copy.sort((a, b) => b.price - a.price);
-            if (sortMode === 'rating') copy.sort((a, b) => b.rating - a.rating);
             return copy;
         }
 
         function renderGrid() {
             const filtered = activeCategory === 'ALL' ? products : products.filter((product) => product.category === activeCategory);
-            const sorted = applySort(filtered);
-            grid.innerHTML = sorted
-                .map((product) => `
-          <article class="product-card" data-product-card>
-            <span class="badge sale">${product.badge}</span>
-            <span class="quick-badge">Quick View</span>
-            <a href="product.html?id=${product.id}" data-product-link="${product.name}" aria-label="Open ${product.name}">
-              <div class="product-image-placeholder" data-icon="${product.icon}" role="img" aria-label="${product.name} placeholder">
-                <span class="product-name-overlay">${product.name}</span>
-              </div>
-            </a>
-            <div class="product-body">
-              <span class="product-tag">WRESTSOFSPORT</span>
-              <h3 class="product-title">${product.name}</h3>
-              <div class="price-row"><span class="price">GBP ${product.price.toFixed(2)}</span><span class="price-old">GBP ${product.originalPrice.toFixed(2)}</span></div>
-              <input type="hidden" data-selected-size value="${product.sizes[0]}">
-              <input type="hidden" data-selected-color value="${product.colors[0]}">
-              <input type="hidden" data-selected-qty value="1">
-              <button class="btn btn-primary btn-full" data-add-to-cart="${product.id}" aria-label="Add ${product.name} to cart">Add To Cart</button>
-            </div>
-          </article>
-        `)
-                .join('');
-
-            grid.querySelectorAll('[data-product-link]').forEach((link) => {
-                link.addEventListener('click', () => {
-                    trackProductView(link.getAttribute('data-product-link'));
-                });
-            });
+            grid.innerHTML = applySort(filtered).map((product) => productCardTemplate(product)).join('');
         }
 
         categoryFilters.addEventListener('click', (event) => {

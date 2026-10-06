@@ -1,6 +1,6 @@
 # WrestSofSport
 
-Production-ready static e-commerce website for a martial arts sportswear brand.
+Static demo e-commerce website for a martial arts sportswear brand, built as a university project. Nothing on this site is for sale and no payments are taken.
 
 Tagline: **BUILT FOR THE FIGHT**
 
@@ -8,8 +8,7 @@ Tagline: **BUILT FOR THE FIGHT**
 - HTML5
 - CSS3 (mobile-first, custom design system)
 - Vanilla JavaScript ES modules
-- LocalStorage (cart, newsletter capture, analytics simulation)
-- Chart.js CDN (analytics dashboard)
+- LocalStorage (cart, newsletter capture)
 
 ## Project Structure
 
@@ -22,7 +21,6 @@ wrestsofsport/
 ├── checkout.html
 ├── about.html
 ├── contact.html
-├── analytics.html
 ├── css/
 │   ├── main.css
 │   ├── components.css
@@ -31,23 +29,25 @@ wrestsofsport/
 │   ├── cart.js
 │   ├── products.js
 │   ├── ui.js
-│   ├── checkout.js
-│   └── analytics.js
+│   └── checkout.js
 ├── assets/
 │   ├── logo/
 │   │   ├── logo.svg
 │   │   └── logo-white.svg
 │   └── images/
-│       ├── hero-bg.jpg
-│       └── products/
+│       └── products/   (11 product photos)
 └── README.md
 ```
+
+## Products
+All product data lives in `js/products.js` (name, category, image, price, sizes, short and full description, pack contents).
 
 ## Features
 - Dark-mode only aggressive visual identity.
 - Sticky navbar with scroll state and mobile slide-in menu.
 - Hero with red diagonal overlays and grain texture.
-- Category strip and featured products.
+- Category strip (Wrestling, Boxing, Kickboxing, MMA, Hoodies) with photo thumbnails.
+- 11 products with real photos, descriptions, GBP prices and selectable sizes; multi-item packs list their contents.
 - Product list and single-product detail pages.
 - Full client-side cart logic:
   - `addToCart(productId, size, color, quantity)`
@@ -60,13 +60,11 @@ wrestsofsport/
   - `renderCartPage()`
   - `updateCartBadge()`
 - Checkout validation and simulated payment flow.
-- Simulated analytics event tracking and dashboard.
 - Product JSON-LD on `product.html`.
 
 ## LocalStorage Keys
-- `wss_cart`: cart items and quantities.
+- `wss_cart_v2`: cart items and quantities.
 - `wss_newsletter_emails`: captured email subscribers.
-- `wss_analytics`: mock tracking data.
 
 ## Run Locally
 1. Open the `WrestSofSport` folder in VS Code.
@@ -76,7 +74,7 @@ wrestsofsport/
 
 ## Accessibility and SEO
 - Buttons and controls include `aria-label` attributes.
-- Product placeholders include text alternatives.
+- Product photos include alt text.
 - Required meta description, OG tags, and canonical link are added to all pages.
 
 ## Deployment

@@ -1,7 +1,6 @@
-import { getProductById } from './products.js';
-import { trackAddToCart } from './analytics.js';
+import { getProductById, formatPrice } from './products.js';
 
-const CART_KEY = 'wss_cart';
+const CART_KEY = 'wss_cart_v2';
 
 function saveCart(cart) {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -39,7 +38,7 @@ export function addToCart(productId, size = '', color = '', quantity = 1) {
             key,
             productId: product.id,
             name: product.name,
-            icon: product.icon || '🥊',
+            image: product.image,
             price: product.price,
             size: selectedSize,
             color: selectedColor,
@@ -48,7 +47,6 @@ export function addToCart(productId, size = '', color = '', quantity = 1) {
     }
 
     saveCart(cart);
-    trackAddToCart(product.name, qty);
     updateCartBadge(true);
     return true;
 }
@@ -99,7 +97,7 @@ function calculateShipping(subtotal) {
 }
 
 function currency(value) {
-    return `GBP ${value.toFixed(2)}`;
+    return formatPrice(value);
 }
 
 export function updateCartBadge(animate = false) {
@@ -123,9 +121,9 @@ function cartItemTemplate(item) {
     const lineTotal = item.price * item.quantity;
     return `
     <article class="cart-item" data-cart-item="${item.key}">
-      <div class="product-image-placeholder" data-icon="${item.icon}" aria-hidden="true">
-        <span class="product-name-overlay">${item.name}</span>
-      </div>
+      <a class="cart-thumb" href="product.html?id=${item.productId}" aria-label="View ${item.name}">
+        <img src="${item.image}" alt="${item.name}">
+      </a>
       <div>
         <h4>${item.name}</h4>
         <p class="muted">Size: ${item.size} | Color: ${item.color}</p>
@@ -171,8 +169,7 @@ export function renderCartPage() {
     if (!cart.length) {
         mount.innerHTML = `
       <div class="empty-cart">
-        <div style="font-size:3rem; margin-bottom:0.6rem;" aria-hidden="true">🥊</div>
-        <h2>Your Cart Is Empty</h2>
+                <h2>Your Cart Is Empty</h2>
         <p>Load up on fight gear and come back ready for war.</p>
         <a class="btn btn-primary" href="shop.html" aria-label="Shop now">Shop Now</a>
       </div>
